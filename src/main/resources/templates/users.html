@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список пользователей</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .users-container {
+            max-width: 900px;
+            margin: 50px auto;
+        }
+        .table th, .table td {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+<div class="users-container">
+    <h2 class="mb-4 text-center">Список пользователей</h2>
+
+    <!-- Таблица пользователей -->
+    <table class="table table-striped table-hover">
+        <thead class="table-primary">
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Логин</th>
+            <th scope="col">Роль</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}"></td>
+            <td th:text="${user.username}"></td>
+            <td>
+                <span class="badge bg-primary" th:text="${user.role}"></span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Кнопка выхода -->
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-outline-secondary">Выйти</a>
+    </div>
+
+    <!-- Подвал -->
+    <footer class="mt-5 text-muted text-center">
+        © 2025 MyApp. Все пользователи в безопасности.
+    </footer>
+</div>
+</body>
+</html>
